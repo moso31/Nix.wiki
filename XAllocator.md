@@ -24,7 +24,6 @@ XAllocator目前构建了三个分配器：
 在Nix中，该分配器的作用是管理常量缓冲（CB, ConstantBuffer）、顶点和索引（SB, StructuredBuffer）。
 引擎层的实现如下所示：
 
-Nix使用
 ```C++
 class NXAllocatorManager : public NXInstance<NXAllocatorManager>
 {
