@@ -15,4 +15,27 @@ XAllocator目前构建了三个分配器：
 * UploadSystem
 
 ### CommittedBufferAllocator
-基于伙伴内存设计的内存分配器。用于在DX12中创建CBuffer
+基于伙伴内存设计的内存分配器。用于在DX12中创建CBuffer。
+
+该分配器是分页+自增的，默认1页。当超过使用页的内存上限将自动分配新页。
+
+每个内存页都是一个巨大的CommittedBuffer（默认参数下是2GB）。
+
+在Nix中，该分配器的作用是管理常量缓冲（CB, ConstantBuffer）、顶点和索引（SB, StructuredBuffer）。
+引擎层的实现如下所示：
+
+Nix使用
+```C++
+class NXAllocatorManager : public NXInstance<NXAllocatorManager>
+{
+public:
+	void Init();
+
+	CommittedBufferAllocator*			GetCBAllocator()			{ return m_pCBAllocator; }
+	CommittedBufferAllocator*			GetSBAllocator()			{ return m_pSBAllocator; }
+	//....
+}
+```
+
+### PlacedBufferAllocator
+基于伙伴内存设计的内存分配器。用于创建纹理。
