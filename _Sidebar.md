@@ -2,7 +2,7 @@
 
 - [首页](https://github.com/moso31/Nix/wiki)
 - [XAllocator](https://github.com/moso31/Nix/wiki/XAllocator)
-  - [XAllocator：伙伴内存、死亡列表]
+  - [XAllocator：伙伴内存、死亡列表](https://github.com/moso31/Nix/wiki/XAllocator：伙伴内存、死亡列表)
   - [XAllocator：分配器、资源上传]
 - 文件夹 2
   - [子页面 A](Folder2/SubpageA)
